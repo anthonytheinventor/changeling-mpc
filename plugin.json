@@ -1,0 +1,47 @@
+{
+  "name": "Changeling",
+  "manufacturer": "anthonytheinventor",
+  "version": "1.0.0",
+  "sdk-version": "1.2",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "Asnd",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "Changeling",
+  "knobs": [
+    {
+      "parameter": 4,
+      "label": "Cutoff"
+    },
+    {
+      "parameter": 5,
+      "label": "Reso"
+    },
+    {
+      "parameter": 6,
+      "label": "Sweep"
+    }
+  ],
+  "shiftKnobs": [
+    {
+      "parameter": 7,
+      "label": "Sens"
+    },
+    {
+      "parameter": 11,
+      "label": "LFO Dpth"
+    },
+    {
+      "parameter": 2,
+      "label": "Mix"
+    }
+  ],
+  "file32": "VST/changeling-arm32.so",
+  "file64": "VST/changeling-arm64.so",
+  "description": "Changeling: a two-channel analog-style filter with an envelope, gate, LFO, and VCA.",
+  "author": "anthonytheinventor",
+  "url": "",
+  "license": "MIT"
+}
