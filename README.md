@@ -111,12 +111,14 @@ resonance.
 
 Changeling needs MPC OS 3.10.1 or later.
 
-1. Copy the folder `anthonytheinventor - VST - Changeling` into a folder named `VST2 Plugins` at the root
+1. Download `changeling-1.0.0-mpc.zip` from the [latest release](https://github.com/anthonytheinventor/changeling-mpc/releases/latest)
+   and unzip it.
+2. Copy the folder `anthonytheinventor - VST - Changeling` into a folder named `VST2 Plugins` at the root
    of a USB drive or SD card.
-2. On the MPC, open **Preferences > Enhancements (Beta)**. Turn on **Enable Enhancements** and **External
+3. On the MPC, open **Preferences > Enhancements (Beta)**. Turn on **Enable Enhancements** and **External
    Plugin Support**.
-3. Restart the MPC.
-4. Load Changeling from **External Plugins** in an insert effect slot.
+4. Restart the MPC.
+5. Load Changeling from **External Plugins** in an insert effect slot.
 
 ### MPC Sample
 
@@ -126,6 +128,11 @@ Changeling runs as a Knob FX on firmware 1.4.0 or later.
 |---|---|---|---|
 | **Knobs** | Cutoff | Reso | Sweep |
 | **Shift** | Sens | LFO Depth | Mix |
+
+## Tip jar
+
+Changeling is free. If it ends up on your tracks, you can leave a tip at
+[ko-fi.com/anthonytheinventor](https://ko-fi.com/anthonytheinventor).
 
 ## Build
 
