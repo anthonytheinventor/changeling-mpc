@@ -7934,7 +7934,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "-228 168 1796 150",
+                                "bounds": "-228 169 1796 149",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/1/2/Parameter 3",
                                     "IndexedEnabling/2/3/Parameter 28",
@@ -7996,7 +7996,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "-228 169 1796 149",
+                                "bounds": "-228 170 1796 148",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/1/2/Parameter 3",
                                     "IndexedEnabling/2/3/Parameter 28",
@@ -8859,7 +8859,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "-228 168 1796 150",
+                                "bounds": "-228 169 1796 149",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 3",
                                     "IndexedEnabling/1/16/Parameter 17"
@@ -8919,7 +8919,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "-228 169 1796 149",
+                                "bounds": "-228 170 1796 148",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 3",
                                     "IndexedEnabling/2/16/Parameter 17"
@@ -9752,7 +9752,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "-228 168 1796 150",
+                                "bounds": "-228 169 1796 149",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/1/16/Parameter 5"
                                 ]
@@ -9810,7 +9810,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "-228 169 1796 149",
+                                "bounds": "-228 170 1796 148",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/2/16/Parameter 5"
                                 ]
@@ -10513,32 +10513,6 @@
                             "version": 2,
                             "componentData": {
                                 "version": 1,
-                                "name": "number plate",
-                                "type": "Image",
-                                "data": {
-                                    "version": 2,
-                                    "imageType": "Regular",
-                                    "colour": "0",
-                                    "image": "chip_1.png"
-                                }
-                            },
-                            "handle remapping": {
-                                "version": 1,
-                                "map": []
-                            },
-                            "bounds": {
-                                "version": 1,
-                                "acceptsHWFocus": "No",
-                                "showWhenDataModelInvalid": "Show",
-                                "whenVisible": "Always",
-                                "boundsType": "Absolute",
-                                "bounds": "24 212 404 98"
-                            }
-                        },
-                        {
-                            "version": 2,
-                            "componentData": {
-                                "version": 1,
                                 "name": "cutoff",
                                 "type": "Label",
                                 "data": {
@@ -10549,9 +10523,9 @@
                                             "version": 1,
                                             "name": "Titillium Web",
                                             "style": "Bold",
-                                            "height": 100.0
+                                            "height": 72.0
                                         },
-                                        "colour": "ffffffff",
+                                        "colour": "ff16161c",
                                         "justification": "left verticallyCentred",
                                         "case": "Original"
                                     },
@@ -10569,7 +10543,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "44 212 378 98"
+                                "bounds": "628 8 290 66"
                             }
                         },
                         {
@@ -11268,7 +11242,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "-228 168 1796 150",
+                                "bounds": "-228 169 1796 149",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/1/2/Parameter 3",
                                     "IndexedEnabling/2/3/Parameter 28",
@@ -11330,7 +11304,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "-228 169 1796 149",
+                                "bounds": "-228 170 1796 148",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/1/2/Parameter 3",
                                     "IndexedEnabling/2/3/Parameter 28",
@@ -12193,7 +12167,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "-228 168 1796 150",
+                                "bounds": "-228 169 1796 149",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 3",
                                     "IndexedEnabling/1/16/Parameter 5"
@@ -12253,7 +12227,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "-228 169 1796 149",
+                                "bounds": "-228 170 1796 148",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 3",
                                     "IndexedEnabling/2/16/Parameter 5"
@@ -13092,7 +13066,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "-228 168 1796 150",
+                                "bounds": "-228 169 1796 149",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/1/2/Parameter 3",
                                     "IndexedEnabling/1/16/Parameter 5"
@@ -13152,7 +13126,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "-228 169 1796 149",
+                                "bounds": "-228 170 1796 148",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/1/2/Parameter 3",
                                     "IndexedEnabling/2/16/Parameter 5"
@@ -13991,7 +13965,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "-228 168 1796 150",
+                                "bounds": "-228 169 1796 149",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 3",
                                     "IndexedEnabling/1/16/Parameter 17"
@@ -14051,7 +14025,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "-228 169 1796 149",
+                                "bounds": "-228 170 1796 148",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 3",
                                     "IndexedEnabling/2/16/Parameter 17"
@@ -14778,32 +14752,6 @@
                             "version": 2,
                             "componentData": {
                                 "version": 1,
-                                "name": "number plate",
-                                "type": "Image",
-                                "data": {
-                                    "version": 2,
-                                    "imageType": "Regular",
-                                    "colour": "0",
-                                    "image": "chip_2.png"
-                                }
-                            },
-                            "handle remapping": {
-                                "version": 1,
-                                "map": []
-                            },
-                            "bounds": {
-                                "version": 1,
-                                "acceptsHWFocus": "No",
-                                "showWhenDataModelInvalid": "Show",
-                                "whenVisible": "Always",
-                                "boundsType": "Absolute",
-                                "bounds": "24 212 404 98"
-                            }
-                        },
-                        {
-                            "version": 2,
-                            "componentData": {
-                                "version": 1,
                                 "name": "cutoff",
                                 "type": "Label",
                                 "data": {
@@ -14814,7 +14762,7 @@
                                             "version": 1,
                                             "name": "Titillium Web",
                                             "style": "Bold",
-                                            "height": 100.0
+                                            "height": 72.0
                                         },
                                         "colour": "ff16161c",
                                         "justification": "left verticallyCentred",
@@ -14834,49 +14782,9 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "44 212 378 98",
+                                "bounds": "628 8 290 66",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 3"
-                                ]
-                            }
-                        },
-                        {
-                            "version": 2,
-                            "componentData": {
-                                "version": 1,
-                                "name": "cutoff linked",
-                                "type": "Label",
-                                "data": {
-                                    "version": 1,
-                                    "textStyle": {
-                                        "version": 1,
-                                        "font": {
-                                            "version": 1,
-                                            "name": "Titillium Web",
-                                            "style": "Bold",
-                                            "height": 100.0
-                                        },
-                                        "colour": "ff16161c",
-                                        "justification": "left verticallyCentred",
-                                        "case": "Original"
-                                    },
-                                    "type": "Value",
-                                    "handleName": "Parameter 4"
-                                }
-                            },
-                            "handle remapping": {
-                                "version": 1,
-                                "map": []
-                            },
-                            "bounds": {
-                                "version": 2,
-                                "acceptsHWFocus": "No",
-                                "showWhenDataModelInvalid": "Show",
-                                "whenVisible": "Always",
-                                "boundsType": "Absolute",
-                                "bounds": "44 212 378 98",
-                                "additionalInvalidatingHandles": [
-                                    "IndexedEnabling/1/2/Parameter 3"
                                 ]
                             }
                         },
@@ -16075,7 +15983,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "-228 168 1796 150",
+                                "bounds": "-228 169 1796 149",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/1/2/Parameter 3",
                                     "IndexedEnabling/2/3/Parameter 28",
@@ -16137,7 +16045,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "-228 169 1796 149",
+                                "bounds": "-228 170 1796 148",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/1/2/Parameter 3",
                                     "IndexedEnabling/2/3/Parameter 28",
@@ -17000,7 +16908,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "-228 168 1796 150",
+                                "bounds": "-228 169 1796 149",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 3",
                                     "IndexedEnabling/1/16/Parameter 17"
@@ -17060,7 +16968,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "-228 169 1796 149",
+                                "bounds": "-228 170 1796 148",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/0/2/Parameter 3",
                                     "IndexedEnabling/2/16/Parameter 17"
@@ -17893,7 +17801,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "-228 168 1796 150",
+                                "bounds": "-228 169 1796 149",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/1/16/Parameter 5"
                                 ]
@@ -17951,7 +17859,7 @@
                                 "showWhenDataModelInvalid": "Show",
                                 "whenVisible": "Always",
                                 "boundsType": "Absolute",
-                                "bounds": "-228 169 1796 149",
+                                "bounds": "-228 170 1796 148",
                                 "additionalInvalidatingHandles": [
                                     "IndexedEnabling/2/16/Parameter 5"
                                 ]

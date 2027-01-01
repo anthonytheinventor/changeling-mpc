@@ -32,7 +32,7 @@ enum ParamIndex {
     kMeterF1, kMeterF2, kMeterE1, kMeterE2,      // read-only: where each filter and envelope is now, for the screen
     kNumParams
 };
-constexpr int kStride = kCut2 - kCut1, kNumMeters = 4;
+constexpr int kStride = kCut2 - kCut1, kNumMeters = 4, kStillLooks = 10;
 const char* const kBeatNames[] = {"4 Bars", "2 Bars", "1 Bar", "1/2", "1/4D", "1/4", "1/4T", "1/8D", "1/8", "1/8T", "1/16D", "1/16", "1/16T", "1/32"};
 const float kBeats[] = {16.f, 8.f, 4.f, 2.f, 1.5f, 1.f, 2.f / 3.f, .75f, .5f, 1.f / 3.f, .375f, .25f, 1.f / 6.f, .125f};
 enum Beat { b4Bars, b2Bars, b1Bar, b2, b4D, b4, b4T, b8D, b8, b8T, b16D, b16, b16T, b32 };
@@ -145,22 +145,30 @@ private:
 
     // ----- meters ------------------------------------------------------------------------------
     static void raise(std::atomic<float>& m, float v) { if (v > m.load(std::memory_order_relaxed)) m.store(v, std::memory_order_relaxed); }   // keeps short peaks
-    // About 25 times a second, tell the MPC where the filters and envelopes are, in steps of 1/64. Reports
-    // pause while a setting changes and for 300 ms after.
+    // Up to 50 times a second, tell the MPC where the filters and envelopes are. The filter positions glide in steps
+    // of one screen pixel. While a setting changes, and for 300 ms after, the thread stores the positions and asks
+    // for a redraw 15 times a second.
     void meterMain()
     {
-        using Clock = std::chrono::steady_clock; int shown[kNumMeters] = {-1, -1, -1, -1}; Clock::time_point hold = Clock::now();
+        using Clock = std::chrono::steady_clock; using Ms = std::chrono::milliseconds;
+        float pos[2] = {0.f, 0.f}; int shown[kNumMeters] = {-1, -1, -1, -1}, still = kStillLooks; bool unshown = false;
+        Clock::time_point hold = Clock::now(), redraw = hold;
         for (;;) {
-            { std::unique_lock<std::mutex> l(quitMutex_); if (quitCv_.wait_for(l, std::chrono::milliseconds(40), [this] { return quit_; })) return; }
-            if (!running_.exchange(false, std::memory_order_relaxed)) continue;       // no audio since the last look
-            if (touched_.exchange(false, std::memory_order_relaxed)) hold = Clock::now() + std::chrono::milliseconds(300);
-            if (Clock::now() < hold) continue;
+            { std::unique_lock<std::mutex> l(quitMutex_); if (quitCv_.wait_for(l, Ms(20), [this] { return quit_; })) return; }
+            still = running_.exchange(false, std::memory_order_relaxed) ? 0 : std::min(still + 1, kStillLooks);
+            if (still == kStillLooks) continue;       // no audio for a while
+            const Clock::time_point now = Clock::now();
+            if (touched_.exchange(false, std::memory_order_relaxed)) hold = now + Ms(300);
             for (int i = 0; i < kNumMeters; i++) {
-                const float v = i < 2 ? meter_[i].load(std::memory_order_relaxed) : meter_[i].exchange(0.f, std::memory_order_relaxed);
-                const int s = (int)std::lround(clamp(v, 0.f, 1.f) * 64.f);
+                float v; int steps;
+                if (i < 2) { const float to = clamp(meter_[i].load(std::memory_order_relaxed), 0.f, 1.f); pos[i] = shown[i] < 0 ? to : pos[i] + .5f * (to - pos[i]); v = pos[i]; steps = 1280; }
+                else { v = clamp(meter_[i].exchange(0.f, std::memory_order_relaxed), 0.f, 1.f); steps = 16; }
+                const int s = (int)std::lround(v * (float)steps);
                 if (s == shown[i]) continue;
-                shown[i] = s; setNormalised(kMeterF1 + i, (float)s / 64.f); notifyHostParameterChanged(kMeterF1 + i);
+                shown[i] = s; setNormalised(kMeterF1 + i, (float)s / (float)steps);
+                if (now < hold || unshown || touched_.load(std::memory_order_relaxed)) unshown = true; else notifyHostParameterChanged(kMeterF1 + i);
             }
+            if (unshown && now >= redraw) { unshown = false; redraw = now + Ms(55); requestDisplayUpdate(); }
         }
     }
 

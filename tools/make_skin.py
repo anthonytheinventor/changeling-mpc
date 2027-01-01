@@ -35,7 +35,7 @@ CURVES
 
 PAGES (rows of four Q-Links, Bank Direction "RowTopDown")
   CH 1, CH 2   Cutoff, Reso, Env Sweep, Sens | Attack, Release, LFO Rate, LFO Depth | Env Mode, VCA, LFO Wave, LFO To |
-               Tempo Sync. The large number shows the channel's Cutoff. LINK at the top right switches Stereo Link.
+               Tempo Sync. The large number in the header shows the channel's Cutoff. LINK at the top right switches Stereo Link.
   MASTER       Drive, Mix, Output | Beat 1, Beat 2 | Stereo Link, Tempo Sync, LFO Link
   The page's own channel is the front curve (channel 1 on MASTER). The header bars follow Env Level 1 and 2.
 
@@ -94,14 +94,13 @@ Y_0DB, PX_DB = 168, 3.4              # where 0 dB is, and the scale
 SOFT_FROM, SOFT_SPAN = 12.0, 11.0    # the scale compresses above +12 dB, so the tallest peak (38 dB) fits
 N_RESO = 16
 HL, HR = 228, 288                    # a head's reach left and right of the cutoff
-BLEND = 70                           # px at a head's left end over which it settles on the low-end level
+BLEND = 180                          # px at a head's left end over which it settles on the low-end level
 ALPHA = 0.82                         # opacity of the shapes
 SEAM = 0 if ALPHA < 1 else 24        # overlap of block and head (opaque shapes only)
 SHIELD = True
 KNOB_FRAMES, ARC_FRAMES, ENV_FRAMES = 65, 33, 17
 DISC, ARC_W, ARC_H = 86, 108, 92
-CHIP = (24, 212, 404, 98)             # the plate under the large number
-BIG = (44, 212, 378, 98)             # the large number
+BIG = (628, 8, 290, 66)              # the large number, in the header
 ENV_BAR = [(392, 22, 180, 14), (392, 50, 180, 14)]
 MARK = (936, 18, 150, 52)
 LINKBTN = (1098, 18, 142, 52)
@@ -435,8 +434,6 @@ def sprites():
     bw, bh = LINKBTN[2:]
     out.append(("link_on.png", (0, 0, bw, bh), R(0, 0, bw, bh, 26, INK) + T(bw / 2.0, 35, "LINK ON", 23, PAPER, 700, "middle", .5)))
     out.append(("link_off.png", (0, 0, bw, bh), R(1.5, 1.5, bw - 3, bh - 3, 24.5, PAPER, INK, 2.5) + T(bw / 2.0, 35, "LINK OFF", 23, INK, 700, "middle", .5)))
-    for c in range(2):
-        out.append(("chip_%d.png" % (c + 1), (0, 0, CHIP[2], CHIP[3]), R(0, 0, CHIP[2], CHIP[3], 16, over_paper(ACCENT[c]))))
     return out
 
 
@@ -612,13 +609,11 @@ def build_tui(params):
         if SHIELD:
             children.append(image_entry("curve shield", "hit_area.png", (0, HEAD_H, W, CURVE_BOT - HEAD_H)))
         if pi < 2:
-            children.append(image_entry("number plate", "chip_%d.png" % (pi + 1), CHIP))
-            col, big = argb("#ffffff" if pi == 0 else INK), "%d %d %d %d" % BIG
+            col, big = argb(INK), "%d %d %d %d" % BIG
             if pi == 0:
-                children.append(G.entry("cutoff", "Label", text_label(col, params["Cutoff 1"].handle, 100), big, "No", "Show", "Always"))
+                children.append(G.entry("cutoff", "Label", text_label(col, params["Cutoff 1"].handle, 72), big, "No", "Show", "Always"))
             else:
-                children.append(G.entry("cutoff", "Label", text_label(col, params["Cutoff 2"].handle, 100), big, "No", "Show", "Always", invalidating=[off(link)]))
-                children.append(G.entry("cutoff linked", "Label", text_label(col, params["Cutoff 1"].handle, 100), big, "No", "Show", "Always", invalidating=[on(link)]))
+                children.append(G.entry("cutoff", "Label", text_label(col, params["Cutoff 2"].handle, 72), big, "No", "Show", "Always", invalidating=[off(link)]))
                 children.append(image_entry("follows note", "note_follow.png", NOTE, [on(link)]))
         for c in range(2):
             children.append(film_entry("env %d" % (c + 1), "env_bar.png", ENV_FRAMES, params[METERS[2 + c]].handle, ENV_BAR[c]))

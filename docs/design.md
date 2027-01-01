@@ -27,7 +27,7 @@ Every page has the header (title, two envelope bars) and the curves. Q-Links run
 | CH 2 | same, channel 2 | same, channel 2 | same, channel 2 | Tempo Sync |
 | MASTER | Drive, Mix, Output | Beat 1, Beat 2 | Stereo Link, Tempo Sync, LFO Link | |
 
-- The large number on a channel page shows that channel's Cutoff.
+- The large number in a channel page's header shows that channel's Cutoff. With Stereo Link on, CH 2 shows CONTROLS FOLLOW CHANNEL 1 there.
 - LINK at the top right of a channel page switches Stereo Link.
 - Knobs: double tap or press Enter for the large knob overlay.
 - Pill switches: each segment is a button.
@@ -63,7 +63,7 @@ LFO Link stays live in every state.
 
 - Tab area: 1280 x 628 px.
 - Knob cells: 146 x 178 px. Pill segments: 75 px or wider, 54 px tall.
-- Live values: 34 px; the large number: 100 px. Baked labels: 22 px or larger.
+- Live values: 34 px; the large number: 72 px. Baked labels: 22 px or larger.
 - Pictures: 36 MB decoded in total. The largest is a page background at 3.1 MB.
 
 ## Rebuild
