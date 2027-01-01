@@ -241,10 +241,14 @@ METERS = ["Filter Pos 1", "Filter Pos 2", "Env Level 1", "Env Level 2"]
 BIPOLAR = {"Env Sweep 1", "Env Sweep 2"}
 KNOBS = [("Cutoff", "CUTOFF"), ("Reso", "RESONANCE"), ("Env Sweep", "SWEEP"), ("Sens", "SENS"),
          ("Attack", "ATTACK"), ("Release", "RELEASE"), ("LFO Rate", "LFO RATE"), ("LFO Depth", "LFO DEPTH")]
-PILLS = [("Env Mode", "ENVELOPE", ["ENV", "GATE"], 40, 196), ("VCA", "VCA", ["OFF", "ON"], 260, 160),
-         ("LFO Wave", "LFO WAVE", [0, 1, 2, 3], 444, 300), ("LFO To", "LFO TO", ["VCA", "BOTH", "VCF"], 768, 270)]
+PILLS = [("Env Mode", "ENVELOPE", ["ENV", "GATE"], 40, 176), ("VCA", "VCA", ["OFF", "ON"], 240, 152),
+         ("LFO Wave", "LFO WAVE", [0, 1, 2, 3], 416, 300), ("LFO To", "LFO TO", ["VCA", "BOTH", "VCF"], 740, 270)]
 SYNC_PILL = ("TEMPO SYNC", ["OFF", "ON"], 178)
-KNOB_Y, KNOB_H, PILL_Y, PILL_H = 336, 178, 518, 88
+KNOB_Y, KNOB_H, PILL_Y, PILL_H = 332, 174, 523, 96
+PILL_PAD, LABEL_Y, SEG_Y = 8, 26, 38   # in a pill's cell: space at each side, the label's baseline, the pill's top
+QTAG = 38                            # the MPC's Q tag: a square in a Q-Link rectangle's top left corner
+TAG_GAP = {"knob": (30, 40), "pill": (32, 32)}   # from a left and a right group's rectangle to its first cell: the tag's place
+GROUP_Y = {"knob": 319, "pill": 509}             # the rectangles' top edges
 CELL_W = 146
 
 
@@ -260,12 +264,12 @@ def controls(pi):
     """Every control of a page: dict(name, kind, box, label, group, slot, ...). group/slot: its Q-Link place."""
     out = []
     knob = lambda name, label, x, g, s, w=CELL_W: dict(name=name, kind="knob", box=(x - 10, KNOB_Y, w, KNOB_H), label=label, group=g, slot=s)
-    pill = lambda name, label, segs, x, w, g, s: dict(name=name, kind="pill", box=(x, PILL_Y, w, PILL_H), label=label, segs=segs, group=g, slot=s)
+    pill = lambda name, label, segs, x, w, g, s: dict(name=name, kind="pill", box=(x - PILL_PAD, PILL_Y, w + 2 * PILL_PAD, PILL_H), label=label, segs=segs, group=g, slot=s)
     if pi < 2:
         n = " %d" % (pi + 1)
         out.append(dict(name=LINK, kind="linkbtn", box=LINKBTN, label="LINK", group=None, slot=None))
         for i, (pn, lab) in enumerate(KNOBS):
-            out.append(knob(pn + n, lab, 40 + 152 * i, i // 4, i % 4))
+            out.append(knob(pn + n, lab, 40 + 152 * i, i // 4, i % 4, 108 if i == 3 else CELL_W))
         for i, (pn, lab, segs, x, w) in enumerate(PILLS):
             out.append(pill(pn + n, lab, segs, x, w, 2, i))
         out.append(pill(SYNC, SYNC_PILL[0], SYNC_PILL[1], 1062, SYNC_PILL[2], 3, 0))
@@ -281,18 +285,19 @@ def controls(pi):
 
 
 def seg_boxes(ctl):
-    """The segments of a pill, in the pill's cell: whole pixels that fill its width."""
-    w, n = ctl["box"][2], len(ctl["segs"])
+    """The segments of a pill, in the pill's cell: whole pixels that fill the pill's width."""
+    w, n = ctl["box"][2] - 2 * PILL_PAD, len(ctl["segs"])
     xs = [int(round(w * j / float(n))) for j in range(n + 1)]
-    return [(xs[j], 32, xs[j + 1] - xs[j], 54) for j in range(n)]
+    return [(PILL_PAD + xs[j], SEG_Y, xs[j + 1] - xs[j], 54) for j in range(n)]
 
 
 def group_rect(pi, g):
-    """A group's Q-Link rectangle: its cells plus 2 px all round ("0 0 0 0": no such group)."""
-    boxes = [c["box"] for c in controls(pi) if c["group"] == g]
-    if not boxes:
+    """A group's Q-Link rectangle: its cells, with room for the Q tag at the left ("0 0 0 0": no such group)."""
+    cs = [c for c in controls(pi) if c["group"] == g]
+    if not cs:
         return (0, 0, 0, 0)
-    x0, y0 = min(b[0] for b in boxes) - 2, min(b[1] for b in boxes) - 2
+    boxes, kind = [c["box"] for c in cs], cs[0]["kind"]
+    x0, y0 = min(b[0] for b in boxes) - TAG_GAP[kind][1 if g % 2 else 0], GROUP_Y[kind]
     return (x0, y0, max(b[0] + b[2] for b in boxes) + 2 - x0, max(b[1] + b[3] for b in boxes) + 2 - y0)
 
 
@@ -360,7 +365,7 @@ def static_svg(ctl, look):
     if ctl["kind"] == "knob":
         return arc(x + 54, y + 58, 51, -135, 135, TRACK, 5) + T(x + 10, y + 139, label, 22, col, 600, ls=spacing(label))
     if ctl["kind"] == "pill":
-        return T(x, y + 20, label, 22, col, 600, ls=spacing(label)) + R(x, y + 32, w, 54, 27, PILL)
+        return T(x + PILL_PAD, y + LABEL_Y, label, 22, col, 600, ls=spacing(label)) + R(x + PILL_PAD, y + SEG_Y, w - 2 * PILL_PAD, 54, 27, PILL)
     return ""
 
 
@@ -500,6 +505,26 @@ def stack(frames):
 def crop(im, box):
     x, y, w, h = box
     return im.crop((x, y, x + w, y + h))
+
+
+def check_tag_room():
+    """Every Q tag stays clear of the controls, and the Q-Link rectangles stay off the curves and each other."""
+    for pi in range(3):
+        ink, rings = [], []
+        for x, y, w, h, kind in [c["box"] + (c["kind"],) for c in controls(pi)]:
+            if kind == "knob":
+                rings.append((x + 54, y + 58))
+                ink.append((x + 10, y + 120, w - 10, h - 120))
+            elif kind == "pill":
+                ink.append((x + PILL_PAD, y + LABEL_Y - 16, w - 2 * PILL_PAD, h - LABEL_Y + 16))
+        rects = [r for r in (group_rect(pi, g) for g in range(4)) if r[2]]
+        hit = lambda p, q: p[0] < q[0] + q[2] and q[0] < p[0] + p[2] and p[1] < q[1] + q[3] and q[1] < p[1] + p[3]
+        for i, q in enumerate(rects):
+            if q[0] < 0 or q[1] < CURVE_BOT or q[0] + q[2] > W or q[1] + q[3] > H or any(hit(q, o) for o in rects[:i]):
+                sys.exit("make_skin: no room for the Q-Link rectangle %s" % (q,))
+            near = lambda c: math.hypot(c[0] - min(max(c[0], q[0]), q[0] + QTAG), c[1] - min(max(c[1], q[1]), q[1] + QTAG))
+            if any(hit((q[0], q[1], QTAG, QTAG), o) for o in ink) or any(near(c) < 54 for c in rings):
+                sys.exit("make_skin: the Q tag of %s covers a control" % (q,))
 
 
 def check_text_fits():
@@ -735,6 +760,7 @@ def main():
     if missing:
         print("make_skin: NOTE: parameters not on any page: " + ", ".join(missing))
     check_text_fits()
+    check_tag_room()
 
     views = [(pi, v) for pi in range(3) for v in (None, "link", "sync", "lfo")]
     with ThreadPoolExecutor(6) as pool:

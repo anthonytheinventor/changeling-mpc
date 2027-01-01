@@ -62,8 +62,9 @@ LFO Link stays live in every state.
 ## Sizes
 
 - Tab area: 1280 x 628 px.
-- Knob cells: 146 x 178 px. Pill segments: 75 px or wider, 54 px tall.
+- Knob cells: 146 x 174 px. Pill segments: 75 px or wider, 54 px tall.
 - Live values: 34 px; the large number: 72 px. Baked labels: 22 px or larger.
+- Q-Link rectangles: the top left 38 x 38 px stay empty, where the MPC draws its Q tag.
 - Pictures: 36 MB decoded in total. The largest is a page background at 3.1 MB.
 
 ## Rebuild
